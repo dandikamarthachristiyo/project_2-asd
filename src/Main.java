@@ -133,6 +133,12 @@ public class Main {
         for (int i = 0; i < daftarMatakuliah.size(); i++) {
             MataKuliah mk = (MataKuliah) daftarMatakuliah.get(i);
 
+            if (mk.kode.equalsIgnoreCase("CAP") ||
+                mk.kode.equalsIgnoreCase("PKL") ||
+                mk.kode.equalsIgnoreCase("SKR")) {
+                continue;
+            }
+            
             if (mahasiswa.matakuliahLulus.contains(mk.kode)) {
                 continue;
             }
