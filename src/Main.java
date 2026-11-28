@@ -25,6 +25,8 @@ public class Main {
             System.out.println("File tidak ditemukan: " + e.getMessage());
         } catch (NumberFormatException e) {
             System.out.println("Format angka pada file matakuliah.csv tidak valid.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Data tidak valid: " + e.getMessage());
         }
     }
 
@@ -119,6 +121,11 @@ public class Main {
 
         if (mahasiswa.semesterBerikutnya == null || mahasiswa.semesterBerikutnya.isEmpty()) {
             throw new IllegalArgumentException("semester_berikutnya belum diisi pada " + namaFile);
+        }
+
+        if (!mahasiswa.semesterBerikutnya.equalsIgnoreCase("Ganjil") &&
+            !mahasiswa.semesterBerikutnya.equalsIgnoreCase("Genap")) {
+            throw new IllegalArgumentException("semester_berikutnya harus 'Ganjil' atau 'Genap' pada " + namaFile);
         }
 
         return mahasiswa;
