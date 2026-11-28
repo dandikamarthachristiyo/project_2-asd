@@ -17,7 +17,7 @@ public class SinglyLinkedList {
         return size;
     }
 
-    public void addlast(Object data) {
+    public void addLast(Object data) {
         Node baru = new Node(data);
         if (isEmpty()) {
             head = baru;
