@@ -172,10 +172,22 @@ public class Main {
         if (bisaDiambil.isEmpty()) {
             System.out.println("Tidak ada mata kuliah yang memenuhi syarat.");
         } else {
+            int lebarKode = 1;
+            int lebarNama = 1;
             for (int i = 0; i < bisaDiambil.size(); i++) {
                 MataKuliah mk = (MataKuliah) bisaDiambil.get(i);
-                System.out.printf("%2d. %-5s %-42s %d SKS%n",
-                    i + 1, mk.kode, mk.nama, mk.sks);
+                if (mk.kode.length() > lebarKode) {
+                    lebarKode = mk.kode.length();
+                }
+                if (mk.nama.length() > lebarNama) {
+                    lebarNama = mk.nama.length();
+                }
+            }
+
+            String formatBaris = "%2d. %-" + lebarKode + "s %-" + lebarNama + "s %d SKS%n";
+            for (int i = 0; i < bisaDiambil.size(); i++) {
+                MataKuliah mk = (MataKuliah) bisaDiambil.get(i);
+                System.out.printf(formatBaris, i + 1, mk.kode, mk.nama, mk.sks);
             }
         }
 
