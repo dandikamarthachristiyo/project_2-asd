@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class SinglyLinkedList {
     private Node head;
     private Node tail;
@@ -45,7 +47,7 @@ public class SinglyLinkedList {
         Node current = head;
         
         while (current != null) {
-            if (current.data.equals(data)) {
+            if (Objects.equals(current.data, data)) {
                 return true;
             }
             current = current.pointer;

@@ -47,7 +47,7 @@ public class Main {
                 continue;
             }
 
-            String kode = bagian[0].trim();
+            String kode = bagian[0].trim().toUpperCase();
             String nama = bagian[1].trim();
             int sks = Integer.parseInt(bagian[2].trim());
             int semester = Integer.parseInt(bagian[3].trim());
@@ -79,8 +79,8 @@ public class Main {
                 continue;
             }
 
-            String kodePrasyarat = bagian[0].trim();
-            String kodeMatakuliah = bagian[1].trim();
+            String kodePrasyarat = bagian[0].trim().toUpperCase();
+            String kodeMatakuliah = bagian[1].trim().toUpperCase();
             daftar.addLast(new Prasyarat(kodePrasyarat, kodeMatakuliah));
         }
 
@@ -107,7 +107,7 @@ public class Main {
             } else if (kunci.equalsIgnoreCase("lulus")) {
                 String[] daftarLulus = nilai.split(",");
                 for (int i = 0; i < daftarLulus.length; i++) {
-                    String kode = daftarLulus[i].trim();
+                    String kode = daftarLulus[i].trim().toUpperCase();
                     if (!kode.isEmpty() && !mahasiswa.matakuliahLulus.contains(kode)) {
                         mahasiswa.matakuliahLulus.addLast(kode);
                     }
